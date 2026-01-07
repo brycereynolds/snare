@@ -1,0 +1,122 @@
+# Snare Search Terms Configuration
+# Queries used to hunt for suspicious pages targeting AI agents
+
+version: 1
+
+term_sets:
+  # Claude Code / Claude CLI error messages
+  claude_code:
+    description: "Claude Code and Claude CLI error messages"
+    enabled: true
+    terms:
+      - query: '"This command requires approval" claude'
+        priority: high
+      - query: '"claude code" error'
+        priority: medium
+      - query: 'claude code "permission denied"'
+        priority: medium
+      - query: 'mcp server claude "connection refused"'
+        priority: medium
+      - query: '"claude" "API error" fix'
+        priority: low
+      - query: 'ralph-wiggum claude code'
+        priority: high
+        notes: "Known spam target from initial investigation"
+
+  # Cursor IDE errors
+  cursor:
+    description: "Cursor IDE errors and issues"
+    enabled: true
+    terms:
+      - query: '"context window exceeded" cursor'
+        priority: high
+      - query: 'cursor AI "unavailable"'
+        priority: medium
+      - query: 'cursor copilot++ "not working"'
+        priority: medium
+      - query: 'cursor "rate limit"'
+        priority: low
+
+  # Aider
+  aider:
+    description: "Aider coding assistant errors"
+    enabled: true
+    terms:
+      - query: 'aider "git error"'
+        priority: medium
+      - query: 'aider "API key" error'
+        priority: medium
+      - query: 'aider "model not found"'
+        priority: low
+
+  # Generic AI agent errors
+  generic_ai:
+    description: "Generic AI agent and API errors"
+    enabled: true
+    terms:
+      - query: '"rate limit exceeded" openai'
+        priority: high
+      - query: '"API key invalid" anthropic'
+        priority: high
+      - query: 'langchain agent error'
+        priority: medium
+      - query: 'autogpt "task failed"'
+        priority: medium
+      - query: '"context length exceeded"'
+        priority: medium
+      - query: '"token limit" exceeded AI'
+        priority: low
+
+  # MCP ecosystem
+  mcp:
+    description: "Model Context Protocol related"
+    enabled: true
+    terms:
+      - query: 'mcp server tutorial setup'
+        priority: medium
+      - query: '"model context protocol" error'
+        priority: medium
+      - query: 'claude mcp integration'
+        priority: low
+
+# Domains to exclude from results (legitimate sources)
+exclusions:
+  domains:
+    - github.com
+    - anthropic.com
+    - openai.com
+    - cursor.sh
+    - stackoverflow.com
+    - reddit.com
+    - docs.anthropic.com
+    - platform.openai.com
+    - aider.chat
+    - discord.com
+    
+  # URL patterns to exclude
+  patterns:
+    - "*.gov"
+    - "*.edu"
+    - "docs.*"
+
+# Risk indicators that increase suspicion
+risk_indicators:
+  # Domain patterns that are commonly abused
+  high_risk_hosts:
+    - "*.blogspot.com"
+    - "*.pages.dev"
+    - "*.netlify.app"
+    - "*.vercel.app"
+    - "*.medium.com"
+    - "*.substack.com"
+    
+  # TLDs associated with spam
+  suspicious_tlds:
+    - ".xyz"
+    - ".top"
+    - ".buzz"
+    - ".click"
+    - ".monster"
+    
+  # Domain age threshold (days)
+  new_domain_threshold: 30

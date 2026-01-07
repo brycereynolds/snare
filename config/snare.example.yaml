@@ -1,0 +1,92 @@
+# Snare Configuration
+# Copy to snare.yaml and fill in your API keys
+
+version: 1
+
+# Database configuration
+database:
+  path: ./data/snare.db
+
+# Evidence storage  
+evidence:
+  path: ./evidence
+  retention_days: 90
+
+# Discovery settings
+discovery:
+  search:
+    # Google Custom Search API (optional but recommended)
+    google:
+      api_key: ${GOOGLE_API_KEY}
+      cx: ${GOOGLE_CX}
+    # Bing Web Search API (optional)
+    bing:
+      api_key: ${BING_API_KEY}
+    # Rate limiting
+    rate_limit: 100/day
+    
+  # Domain intelligence
+  domain:
+    whois_provider: builtin  # or: whoisxml, securitytrails
+    # api_key: ${WHOIS_API_KEY}
+    
+  # Default search terms file
+  terms_file: ./config/search_terms.yaml
+
+# Analysis settings
+analysis:
+  fetch:
+    timeout_seconds: 30
+    retry_count: 3
+    # Headless browser for JS rendering
+    headless_browser: playwright  # or: none
+    
+  cloaking:
+    # Number of UA/referrer variants to test
+    variant_count: 17
+    # Similarity threshold for "same content"
+    similarity_threshold: 0.95
+    
+  static:
+    max_file_size_mb: 10
+
+# Canary agent settings
+canary:
+  agents:
+    claude:
+      enabled: true
+      model: claude-3-haiku-20240307
+      api_key: ${ANTHROPIC_API_KEY}
+    openai:
+      enabled: false
+      model: gpt-4o-mini
+      api_key: ${OPENAI_API_KEY}
+    local:
+      enabled: false
+      model: llama3
+      ollama_url: http://localhost:11434
+      
+  # Drift threshold for injection detection
+  drift_threshold: 0.5
+
+# Reporting settings
+reporting:
+  alerts:
+    # Slack notifications (optional)
+    slack:
+      enabled: false
+      webhook_url: ${SLACK_WEBHOOK}
+    # Discord notifications (optional)
+    discord:
+      enabled: false
+      webhook_url: ${DISCORD_WEBHOOK}
+
+# Logging
+logging:
+  level: INFO
+  file: ./logs/snare.log
+  
+# Scheduling (for automated runs)
+scheduling:
+  enabled: false
+  timezone: America/Los_Angeles
